@@ -83,15 +83,6 @@ COMPARE_ALTERNATIVE_TITLES=true
 ```
 
 The scanner uploads the captured image to ImgBB only to get a temporary public URL required by Google Lens API, runs reverse image lookup through SerpApi, and then immediately calls ImgBB `delete_url` to remove the uploaded image.
-As a fallback cleanup, uploads are also created with an expiration (default `60` seconds via `IMG_BB_EXPIRATION_SECONDS`).
-If format text cannot be detected from reverse-search text, the scanner defaults to `DVD`.
-Registration now uses strict exact TMDB title matching (normalized exact equality), and generic candidates like `movie`/`movies` are discarded before lookup.
-When `compareAlternativeTitles=true`, backend matching also checks TMDB movie alternative titles.
-When multiple exact titles are resolved, the scanner compares your captured cover image to TMDB posters and selects the best visual match before registering.
-Camera capture is automatic when a stable 4-corner cover alignment is detected with enough poster detail, and `Space` can always be used as a manual override capture.
-Auto-capture sensitivity can be tuned with `AUTO_CAPTURE_STABLE_FRAMES`, `AUTO_CAPTURE_MIN_AREA_RATIO`, `AUTO_CAPTURE_MAX_AREA_RATIO`, `AUTO_CAPTURE_MAX_JITTER_PX`, `AUTO_CAPTURE_MIN_BRIGHTNESS`, `AUTO_CAPTURE_MIN_NON_DARK_RATIO`, `AUTO_CAPTURE_MIN_CONTRAST`, `AUTO_CAPTURE_MIN_EDGE_DENSITY`, and `AUTO_CAPTURE_MIN_LAPLACIAN_VAR`.
-
-Note: OCR/Tesseract is no longer used in this scanner flow.
 
 Run scanner:
 
