@@ -879,32 +879,6 @@
       "runtimeMinutes": 0
     },
     {
-      "id": "1067380-dvd",
-      "tmdbId": 1067380,
-      "title": "The Broken Ear",
-      "originalTitle": "L'oreille cassée",
-      "format": "DVD",
-      "genres": [
-        "Animation"
-      ],
-      "keywords": [],
-      "directors": [
-        "Anne-Marie Ullmann"
-      ],
-      "topCast": [
-        "Jean Nohain"
-      ],
-      "alternativeTitles": [],
-      "franchise": null,
-      "summary": "An Arumbaya fetish, a tribe living along the Badurayal river in Amazonia, has been stolen from the museum. Tintin and Thomson and Thompson set out to find this statue that has apparently no commercial value...",
-      "userScore": 0,
-      "voteCount": 0,
-      "posterUrl": "https://image.tmdb.org/t/p/w500/c06ddg6cICpXNcDoYwo9Ct688M6.jpg",
-      "releaseDate": "1959-07-04",
-      "language": "fr",
-      "runtimeMinutes": 75
-    },
-    {
       "id": "406518-dvd",
       "tmdbId": 406518,
       "title": "The Dragon's Secret",

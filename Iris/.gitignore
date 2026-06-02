@@ -6,4 +6,4 @@ backend/.env
 scanner/.env
 __pycache__/
 scanner/captures/
-
+backend/data/movies.json
