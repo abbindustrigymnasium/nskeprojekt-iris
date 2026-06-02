@@ -2,6 +2,7 @@ import argparse
 import json
 import os
 import re
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -9,6 +10,7 @@ import cv2
 import numpy as np
 import requests
 from dotenv import load_dotenv
+
 
 load_dotenv()
 
@@ -32,7 +34,13 @@ COMPARE_ALTERNATIVE_TITLES = os.getenv("COMPARE_ALTERNATIVE_TITLES", "true").str
 
 AUTO_CAPTURE_STABLE_FRAMES = int(os.getenv("AUTO_CAPTURE_STABLE_FRAMES", "6").strip() or "6")
 AUTO_CAPTURE_MIN_AREA_RATIO = float(os.getenv("AUTO_CAPTURE_MIN_AREA_RATIO", "0.10").strip() or "0.10")
+AUTO_CAPTURE_MAX_AREA_RATIO = float(os.getenv("AUTO_CAPTURE_MAX_AREA_RATIO", "0.88").strip() or "0.88")
 AUTO_CAPTURE_MAX_JITTER_PX = float(os.getenv("AUTO_CAPTURE_MAX_JITTER_PX", "32").strip() or "32")
+AUTO_CAPTURE_MIN_BRIGHTNESS = float(os.getenv("AUTO_CAPTURE_MIN_BRIGHTNESS", "18").strip() or "18")
+AUTO_CAPTURE_MIN_NON_DARK_RATIO = float(os.getenv("AUTO_CAPTURE_MIN_NON_DARK_RATIO", "0.02").strip() or "0.02")
+AUTO_CAPTURE_MIN_CONTRAST = float(os.getenv("AUTO_CAPTURE_MIN_CONTRAST", "16").strip() or "16")
+AUTO_CAPTURE_MIN_EDGE_DENSITY = float(os.getenv("AUTO_CAPTURE_MIN_EDGE_DENSITY", "0.006").strip() or "0.006")
+AUTO_CAPTURE_MIN_LAPLACIAN_VAR = float(os.getenv("AUTO_CAPTURE_MIN_LAPLACIAN_VAR", "12").strip() or "12")
 
 
 def clean_text(text: str) -> str:
@@ -86,7 +94,8 @@ def is_bad_candidate(text: str) -> bool:
         "cinema",
         "poster",
         "cover",
-        "title"
+        "title",
+        "box"
     }
     if len(words) == 1 and words[0] in generic_only:
         return True
@@ -128,7 +137,8 @@ def detect_cover_quad(frame: np.ndarray) -> tuple[np.ndarray | None, float]:
 
     for contour in sorted(contours, key=cv2.contourArea, reverse=True)[:25]:
         area = cv2.contourArea(contour)
-        if area < frame_area * AUTO_CAPTURE_MIN_AREA_RATIO:
+        area_ratio = area / frame_area
+        if area_ratio < AUTO_CAPTURE_MIN_AREA_RATIO or area_ratio > AUTO_CAPTURE_MAX_AREA_RATIO:
             continue
 
         perimeter = cv2.arcLength(contour, True)
@@ -151,7 +161,7 @@ def detect_cover_quad(frame: np.ndarray) -> tuple[np.ndarray | None, float]:
         if ratio < 0.28 or ratio > 1.35:
             continue
 
-        return quad, area / frame_area
+        return quad, area_ratio
 
     return None, 0.0
 
@@ -181,8 +191,58 @@ def warp_from_quad(frame: np.ndarray, quad: np.ndarray) -> np.ndarray | None:
     return warped
 
 
+def capture_quality_metrics(image: np.ndarray) -> dict[str, float]:
+    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    max_dimension = max(gray.shape[:2])
+    if max_dimension > 640:
+        scale = 640 / max_dimension
+        gray = cv2.resize(gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
+
+    blur = cv2.GaussianBlur(gray, (3, 3), 0)
+    edges = cv2.Canny(blur, 50, 150)
+    edge_density = float(np.count_nonzero(edges) / edges.size)
+    laplacian_var = float(cv2.Laplacian(gray, cv2.CV_64F).var())
+
+    return {
+        "brightness": float(np.mean(gray)),
+        "non_dark_ratio": float(np.count_nonzero(gray > 40) / gray.size),
+        "contrast": float(np.std(gray)),
+        "edge_density": edge_density,
+        "laplacian_var": laplacian_var
+    }
+
+
+def has_enough_cover_detail(image: np.ndarray) -> tuple[bool, dict[str, float]]:
+    metrics = capture_quality_metrics(image)
+    brightness = metrics["brightness"]
+    non_dark_ratio = metrics["non_dark_ratio"]
+    contrast = metrics["contrast"]
+    edge_density = metrics["edge_density"]
+    laplacian_var = metrics["laplacian_var"]
+
+    has_visible_content = (
+        brightness >= AUTO_CAPTURE_MIN_BRIGHTNESS
+        or non_dark_ratio >= AUTO_CAPTURE_MIN_NON_DARK_RATIO
+    )
+    has_contrast = contrast >= AUTO_CAPTURE_MIN_CONTRAST
+    has_edges = (
+        edge_density >= AUTO_CAPTURE_MIN_EDGE_DENSITY
+        or laplacian_var >= AUTO_CAPTURE_MIN_LAPLACIAN_VAR
+    )
+    return (has_visible_content and has_contrast and has_edges), metrics
+
+
 def capture_from_camera() -> Path | None:
     cap = cv2.VideoCapture(0)
+    if not cap.isOpened():
+        print("Could not open camera.")
+        return None
+
+    # Flush stale buffered frames from the previous session
+    for _ in range(20):
+        cap.read()
+    print("Auto-capture mode: align the movie cover corners inside frame. Press SPACE to capture manually, ESC to cancel.")
+    stable = 0
     if not cap.isOpened():
         print("Could not open camera.")
         return None
@@ -201,22 +261,28 @@ def capture_from_camera() -> Path | None:
         quad, area_ratio = detect_cover_quad(frame)
 
         if quad is not None:
+            warped = warp_from_quad(frame, quad)
+            candidate_image = warped if warped is not None else frame
+            has_detail, quality = has_enough_cover_detail(candidate_image)
             contour = quad.astype(np.int32).reshape((-1, 1, 2))
-            cv2.polylines(display, [contour], True, (0, 220, 0), 2)
+            line_color = (0, 220, 0) if has_detail else (0, 180, 255)
+            cv2.polylines(display, [contour], True, line_color, 2)
 
-            if previous_quad is not None and quad_shift(previous_quad, quad) <= AUTO_CAPTURE_MAX_JITTER_PX:
+            if has_detail and previous_quad is not None and quad_shift(previous_quad, quad) <= AUTO_CAPTURE_MAX_JITTER_PX:
                 stable += 1
-            else:
+            elif has_detail:
                 stable = max(1, stable - 1)
-            previous_quad = quad
+            else:
+                stable = max(0, stable - 2)
+            previous_quad = quad if has_detail else None
 
             cv2.putText(
                 display,
-                f"Aligned: {stable}/{AUTO_CAPTURE_STABLE_FRAMES}",
+                f"Aligned: {stable}/{AUTO_CAPTURE_STABLE_FRAMES}" if has_detail else "Need poster detail",
                 (20, 36),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.8,
-                (0, 220, 0),
+                line_color,
                 2,
                 cv2.LINE_AA
             )
@@ -230,14 +296,26 @@ def capture_from_camera() -> Path | None:
                 2,
                 cv2.LINE_AA
             )
+            cv2.putText(
+                display,
+                f"Detail: lit {quality['non_dark_ratio'] * 100:.1f}%, contrast {quality['contrast']:.1f}, edges {quality['edge_density'] * 100:.2f}%",
+                (20, 96),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.55,
+                line_color,
+                2,
+                cv2.LINE_AA
+            )
 
-            if stable >= AUTO_CAPTURE_STABLE_FRAMES:
-                warped = warp_from_quad(frame, quad)
-                final_image = warped if warped is not None else frame
+            if has_detail and stable >= AUTO_CAPTURE_STABLE_FRAMES:
+                final_image = candidate_image
                 timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
                 captured = CAPTURE_DIR / f"capture_{timestamp}.jpg"
                 cv2.imwrite(str(captured), final_image)
-                print(f"Captured automatically: {captured}")
+                print(
+                    f"Captured automatically: {captured} "
+                    f"(contrast={quality['contrast']:.1f}, edges={quality['edge_density'] * 100:.2f}%)"
+                )
                 break
         else:
             previous_quad = None
@@ -569,6 +647,7 @@ def run_camera_loop(once: bool = False) -> None:
             process_image(captured)
             successful_scans += 1
             print(f"Scan complete ({successful_scans}). Ready for next movie...")
+            time.sleep(1.5)  # Let the user physically move the cover away
         except Exception as exc:
             print(f"Scan failed: {exc}")
             print("Returning to camera for next attempt...")

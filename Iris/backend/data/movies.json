@@ -4,6 +4,7 @@
       "id": "1966-dvd",
       "tmdbId": 1966,
       "title": "Alexander",
+      "originalTitle": "Alexander",
       "format": "DVD",
       "genres": [
         "War",
@@ -34,31 +35,45 @@
         "4th century bc",
         "gay theme"
       ],
+      "directors": [],
+      "topCast": [],
+      "alternativeTitles": [],
+      "franchise": null,
       "summary": "Alexander, the King of Macedonia, leads his legions against the giant Persian Empire. After defeating the Persians, he leads his army across the then known world, venturing farther than any westerner had ever gone, all the way to India.",
       "userScore": 5.956,
       "voteCount": 3496,
       "posterUrl": "https://image.tmdb.org/t/p/w500/jrwQu72sGwGqwE8Ijne89PSIvhp.jpg",
-      "releaseDate": "2004-11-21"
+      "releaseDate": "2004-11-21",
+      "language": null,
+      "runtimeMinutes": 0
     },
     {
       "id": "866741-dvd",
       "tmdbId": 866741,
       "title": "Box",
+      "originalTitle": "Box",
       "format": "DVD",
       "genres": [
         "Horror"
       ],
       "keywords": [],
+      "directors": [],
+      "topCast": [],
+      "alternativeTitles": [],
+      "franchise": null,
       "summary": "The execution was scheduled and the last meal consumed. The coolness of the poisons entering the blood system slowed the heart rate and sent him on the way to Judgement. He had paid for his crime with years on Death Row waiting for this moment and now he would pay for them again as the judgment continued..",
       "userScore": 6.2,
       "voteCount": 49,
       "posterUrl": "https://image.tmdb.org/t/p/w500/l6A2GHORl1g45IrINvk5dhFmdr0.jpg",
-      "releaseDate": "2021-07-16"
+      "releaseDate": "2021-07-16",
+      "language": null,
+      "runtimeMinutes": 0
     },
     {
       "id": "550-dvd",
       "tmdbId": 550,
       "title": "Fight Club",
+      "originalTitle": "Fight Club",
       "format": "DVD",
       "genres": [
         "Drama",
@@ -80,16 +95,135 @@
         "dissociative identity disorder",
         "self destructiveness"
       ],
+      "directors": [],
+      "topCast": [],
+      "alternativeTitles": [],
+      "franchise": null,
       "summary": "A ticking-time-bomb insomniac and a slippery soap salesman channel primal male aggression into a shocking new form of therapy. Their concept catches on, with underground \"fight clubs\" forming in every town, until an eccentric gets in the way and ignites an out-of-control spiral toward oblivion.",
       "userScore": 8.438,
       "voteCount": 31969,
       "posterUrl": "https://image.tmdb.org/t/p/w500/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg",
-      "releaseDate": "1999-10-15"
+      "releaseDate": "1999-10-15",
+      "language": null,
+      "runtimeMinutes": 0
+    },
+    {
+      "id": "674-dvd",
+      "tmdbId": 674,
+      "title": "Harry Potter and the Goblet of Fire",
+      "originalTitle": "Harry Potter and the Goblet of Fire",
+      "format": "DVD",
+      "genres": [
+        "Adventure",
+        "Fantasy"
+      ],
+      "keywords": [
+        "witch",
+        "dying and death",
+        "based on novel or book",
+        "magic",
+        "boarding school",
+        "world cup",
+        "maze",
+        "mermaid",
+        "school of witchcraft",
+        "black magic",
+        "chosen one",
+        "sequel",
+        "vision",
+        "school",
+        "tournament",
+        "dragon",
+        "ghost",
+        "wizard",
+        "teenage hero",
+        "christmas",
+        "based on young adult novel",
+        "teen adventure",
+        "dramatic",
+        "teen fantasy"
+      ],
+      "directors": [
+        "Mike Newell"
+      ],
+      "topCast": [
+        "Daniel Radcliffe",
+        "Rupert Grint",
+        "Emma Watson",
+        "Brendan Gleeson",
+        "Michael Gambon",
+        "Robert Pattinson"
+      ],
+      "alternativeTitles": [
+        "Harry Potter dhe Kupa e Zjarrit",
+        "ハリー・ポッターと炎のゴブレット",
+        "ハリーポッターと炎のゴブレット",
+        "הרי פותר וגביע האש",
+        "Harry Potter ja tulepeeker",
+        "哈利·波特与火焰杯",
+        "แฮร์รี่ พอตเตอร์กับถ้วยอัคนี",
+        "해리포터와 불의 잔",
+        "هاري بوتر وكأس النار",
+        "Հարրի Փոթերը և Կրակի գավաթը",
+        "هری پاتر و جام آتش",
+        "Harry Potter og Ildbegeret",
+        "Harry Potter 4",
+        "Harry Potter 4 - Goblet of Fire (2005)",
+        "Harry Potter 4 - The Goblet of Fire (2005)"
+      ],
+      "franchise": {
+        "tmdbId": 1241,
+        "name": "Harry Potter Collection",
+        "posterUrl": "https://image.tmdb.org/t/p/w500/eVPs2Y0LyvTLZn6AP5Z6O2rtiGB.jpg",
+        "backdropUrl": "https://image.tmdb.org/t/p/w500/kmEsQL2vOTA0jnM28fXS45Ky8kX.jpg"
+      },
+      "summary": "When his name emerges from the Goblet of Fire, Harry Potter becomes a competitor in a grueling battle for glory among three wizarding schools. Signs of Voldemort's return emerge as Harry's friends help him prepare for the Triwizard Tournament.",
+      "userScore": 7.803,
+      "voteCount": 22163,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/fECBtHlr0RB3foNHDiCBXeg9Bv9.jpg",
+      "releaseDate": "2005-11-16",
+      "language": "en",
+      "runtimeMinutes": 157
+    },
+    {
+      "id": "72946-dvd",
+      "tmdbId": 72946,
+      "title": "I Will Follow",
+      "originalTitle": "I Will Follow",
+      "format": "DVD",
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "keywords": [
+        "woman director"
+      ],
+      "directors": [
+        "Ava DuVernay"
+      ],
+      "topCast": [
+        "Salli Richardson-Whitfield",
+        "Tracie Thoms",
+        "Omari Hardwick",
+        "Dijon Talton",
+        "Michole Briana White",
+        "Beverly Todd"
+      ],
+      "alternativeTitles": [],
+      "franchise": null,
+      "summary": "Chronicles a day in the life of a grieving woman, and the twelve visitors who help her move forward.",
+      "userScore": 5.1,
+      "voteCount": 19,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/bAMm9Yc1j9nj0hJHqAdQHJLD7Dq.jpg",
+      "releaseDate": "2010-09-18",
+      "language": "en",
+      "runtimeMinutes": 76
     },
     {
       "id": "89-dvd",
       "tmdbId": 89,
       "title": "Indiana Jones and the Last Crusade",
+      "originalTitle": "Indiana Jones and the Last Crusade",
       "format": "DVD",
       "genres": [
         "Adventure",
@@ -131,16 +265,23 @@
         "joyous",
         "excited"
       ],
+      "directors": [],
+      "topCast": [],
+      "alternativeTitles": [],
+      "franchise": null,
       "summary": "In 1938, an art collector appeals to eminent archaeologist Dr. Indiana Jones to embark on a search for the Holy Grail. Indy learns that a medieval historian has vanished while searching for it, and the missing man is his own father, Dr. Henry Jones Sr.. He sets out to rescue his father by following clues in the old man's notebook, which his father had mailed to him before he went missing. Indy arrives in Venice, where he enlists the help of a beautiful academic, Dr. Elsa Schneider, along with Marcus Brody and Sallah. Together they must stop the Nazis from recovering the power of eternal life and taking over the world!",
       "userScore": 7.851,
       "voteCount": 11033,
       "posterUrl": "https://image.tmdb.org/t/p/w500/sizg1AU8f8JDZX4QIgE4pjUMBvx.jpg",
-      "releaseDate": "1989-05-24"
+      "releaseDate": "1989-05-24",
+      "language": null,
+      "runtimeMinutes": 0
     },
     {
       "id": "512200-dvd",
       "tmdbId": 512200,
       "title": "Jumanji: The Next Level",
+      "originalTitle": "Jumanji: The Next Level",
       "format": "DVD",
       "genres": [
         "Adventure",
@@ -158,16 +299,84 @@
         "action hero",
         "trapped in a game"
       ],
+      "directors": [],
+      "topCast": [],
+      "alternativeTitles": [],
+      "franchise": null,
       "summary": "As the gang return to Jumanji to rescue one of their own, they discover that nothing is as they expect. The players will have to brave parts unknown and unexplored in order to escape the world’s most dangerous game.",
       "userScore": 6.9,
       "voteCount": 9331,
       "posterUrl": "https://image.tmdb.org/t/p/w500/jyw8VKYEiM1UDzPB7NsisUgBeJ8.jpg",
-      "releaseDate": "2019-12-04"
+      "releaseDate": "2019-12-04",
+      "language": null,
+      "runtimeMinutes": 0
+    },
+    {
+      "id": "47626-dvd",
+      "tmdbId": 47626,
+      "title": "Legend of the BoneKnapper Dragon",
+      "originalTitle": "Legend of the BoneKnapper Dragon",
+      "format": "DVD",
+      "genres": [
+        "Animation",
+        "Fantasy",
+        "Family",
+        "Adventure",
+        "Comedy"
+      ],
+      "keywords": [
+        "friendship",
+        "legend",
+        "mythical creature",
+        "vikings (norsemen)",
+        "dragon",
+        "spin off",
+        "based on movie",
+        "folk lore",
+        "myth",
+        "short film"
+      ],
+      "directors": [
+        "John Puglisi"
+      ],
+      "topCast": [
+        "Jay Baruchel",
+        "Gerard Butler",
+        "Craig Ferguson",
+        "America Ferrera",
+        "Jonah Hill",
+        "Christopher Mintz-Plasse"
+      ],
+      "alternativeTitles": [
+        "Legenden om Benknyckardraken",
+        "Легенда о костяном драконе",
+        "Legenden om dragen Bensnapper",
+        "Legend of the Boneknapper Dragon",
+        "骨碎龙传说",
+        "Draktränaren - Legenden om Benknyckardraken",
+        "2. Legend of the BoneKnapper Dragon",
+        "How to Train Your Dragon - Legend of the Boneknapper Dragon",
+        "Dragões: A Lenda do Dragão Quebra-Ossos",
+        "How to Train Your Dragon: Legend of the Boneknapper Dragon",
+        "Dragons - Harold et La Légende du Pikpoketos",
+        "Dragons - La leggenda del drago Rubaossa",
+        "Dragons - Die Legende des Knochenräuber",
+        "Legenda o draku Kostilamovi"
+      ],
+      "franchise": null,
+      "summary": "Hiccup and friends accompany their mentor, Gobber, on a quest to kill the legendary Boneknapper Dragon.",
+      "userScore": 7,
+      "voteCount": 278,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/74OqO31AaubZGgreiHIomFyOXUx.jpg",
+      "releaseDate": "2010-10-14",
+      "language": "en",
+      "runtimeMinutes": 16
     },
     {
       "id": "953-dvd",
       "tmdbId": 953,
       "title": "Madagascar",
+      "originalTitle": "Madagascar",
       "format": "DVD",
       "genres": [
         "Adventure",
@@ -197,16 +406,23 @@
         "3d animation",
         "witty"
       ],
+      "directors": [],
+      "topCast": [],
+      "alternativeTitles": [],
+      "franchise": null,
       "summary": "Four animal friends get a taste of the wild life when they break out of captivity at the Central Park Zoo and wash ashore on the island of Madagascar.",
       "userScore": 6.922,
       "voteCount": 11694,
       "posterUrl": "https://image.tmdb.org/t/p/w500/zMpJY5CJKUufG9OTw0In4eAFqPX.jpg",
-      "releaseDate": "2005-05-25"
+      "releaseDate": "2005-05-25",
+      "language": null,
+      "runtimeMinutes": 0
     },
     {
       "id": "177677-dvd",
       "tmdbId": 177677,
       "title": "Mission: Impossible - Rogue Nation",
+      "originalTitle": "Mission: Impossible - Rogue Nation",
       "format": "DVD",
       "genres": [
         "Action",
@@ -238,16 +454,23 @@
         "government agency",
         "based on tv series"
       ],
+      "directors": [],
+      "topCast": [],
+      "alternativeTitles": [],
+      "franchise": null,
       "summary": "Ethan and team take on their most impossible mission yet—eradicating 'The Syndicate', an International and highly-skilled rogue organization committed to destroying the IMF.",
       "userScore": 7.223,
       "voteCount": 9689,
       "posterUrl": "https://image.tmdb.org/t/p/w500/fRJLXQBHK2wyznK5yZbO7vmsuVK.jpg",
-      "releaseDate": "2015-07-28"
+      "releaseDate": "2015-07-28",
+      "language": null,
+      "runtimeMinutes": 0
     },
     {
       "id": "87818-dvd",
       "tmdbId": 87818,
       "title": "Movie 43",
+      "originalTitle": "Movie 43",
       "format": "DVD",
       "genres": [
         "Comedy"
@@ -268,29 +491,230 @@
         "bold",
         "horrified"
       ],
+      "directors": [],
+      "topCast": [],
+      "alternativeTitles": [],
+      "franchise": null,
       "summary": "A series of interconnected short films are the backdrop for a maniac screenwriter who pitches insane storylines featuring some of Hollywood's biggest and brightest.  In some countries, like the United Kingdom and the Netherlands, the structure differs. Instead of a pitch, the films are connected by a group of three teenagers searching for the most banned film in the world, Movie 43, which will ultimately lead to the destruction of civilization.",
       "userScore": 4.654,
       "voteCount": 2496,
       "posterUrl": "https://image.tmdb.org/t/p/w500/uYa06GxHsCsELx9vOQ11vsT0Aa6.jpg",
-      "releaseDate": "2013-01-24"
+      "releaseDate": "2013-01-24",
+      "language": null,
+      "runtimeMinutes": 0
     },
     {
       "id": "291808-dvd",
       "tmdbId": 291808,
       "title": "Movies on Sundays",
+      "originalTitle": "Movies on Sundays",
       "format": "DVD",
       "genres": [],
       "keywords": [],
+      "directors": [],
+      "topCast": [],
+      "alternativeTitles": [],
+      "franchise": null,
       "summary": "A short, introduced in Pennsylvania when the state had laws disallowing the screening of films on Sunday, to sway voters on a referendum to allow such screenings.",
       "userScore": 0,
       "voteCount": 0,
       "posterUrl": null,
-      "releaseDate": "1935-01-01"
+      "releaseDate": "1935-01-01",
+      "language": null,
+      "runtimeMinutes": 0
+    },
+    {
+      "id": "285-dvd",
+      "tmdbId": 285,
+      "title": "Pirates of the Caribbean: At World's End",
+      "originalTitle": "Pirates of the Caribbean: At World's End",
+      "format": "DVD",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Action"
+      ],
+      "keywords": [
+        "exotic island",
+        "strong woman",
+        "love of one's life",
+        "afterlife",
+        "traitor",
+        "singapore",
+        "shipwreck",
+        "sword fight",
+        "pirate",
+        "monkey",
+        "swashbuckler",
+        "flying dutchman",
+        "rum",
+        "sailing ship",
+        "aftercreditsstinger",
+        "british navy",
+        "mass hanging",
+        "playful",
+        "whimsical",
+        "celebratory",
+        "excited",
+        "joyful"
+      ],
+      "directors": [
+        "Gore Verbinski"
+      ],
+      "topCast": [
+        "Johnny Depp",
+        "Geoffrey Rush",
+        "Orlando Bloom",
+        "Keira Knightley",
+        "Jack Davenport",
+        "Bill Nighy"
+      ],
+      "alternativeTitles": [
+        "Pirates of the Caribbean 3 - At World's End",
+        "Pirates of the Caribbean III: At World's End",
+        "pirates des caraibes jusqu'au bout du monde",
+        "pirates des caraibes 3 jusqu au bout du monde",
+        "Pirates des Caraïbes 3 - Jusqu'au bout du monde",
+        "Pirates of the Caribbean At World's End",
+        "캐리비안의 해적-세상의 끝에서",
+        "Piratas do Caríbe 3",
+        "Pirates des Caraïbes 3 : Jusqu'au Bout du Monde",
+        "Pirates des Caraïbes 3",
+        "Pirates des Caraïbes : Jusqu'au Bout du Monde",
+        "Piratas do Caribe 3: No Fim do Mundo",
+        "Piratas del Caribe En el Fin del Mundo",
+        "Οι Πειρατές Της Καραϊβικής: Στο Τέλος Του Κόσμου",
+        "Piratas del Caribe: 3 - En el fin del mundo",
+        "Piratas das Caraíbas: Nos Confins do Mundo",
+        "Piratas del Caribe: En el fin del mundo",
+        "Fluch der Karibik - Am Ende der Welt",
+        "Piratas do Caribe 3 - No Fim do Mundo",
+        "Pirates of the Caribbean deel 3",
+        "Piráti z Karibiku 3 - Na konci světa",
+        "Pirates of the Caribbean At Worlds End",
+        "Pirates of the Caribbean 3: At World's End",
+        "Pirati dei Caraibi - Ai confini del mondo",
+        "Fluch der Karibik - At World's End",
+        "Fluch der Karibik 3 - Am Ende der Welt",
+        "加勒比海盜：魔盜王終極之戰",
+        "加勒比海盗3：魔盗王终极之战",
+        "加勒比海盗3：世界的尽头",
+        "Cướp Biển Vùng Caribe 3: Nơi Tận Cùng Thế Giới",
+        "加勒比海盜3：魔盜王終極之戰",
+        "Pirates of the Caribbean 3",
+        "Пираты Карибского моря 3",
+        "Karayip Korsanları: Dünyanın Sonu"
+      ],
+      "franchise": {
+        "tmdbId": 295,
+        "name": "Pirates of the Caribbean Collection",
+        "posterUrl": "https://image.tmdb.org/t/p/w500/zRBaZxS5YauLvRYjAdL4AUCwlht.jpg",
+        "backdropUrl": "https://image.tmdb.org/t/p/w500/wxgD3fB5lQ2sGJLog0rvXW049Pf.jpg"
+      },
+      "summary": "After losing Captain Jack Sparrow to the locker of Davy Jones, Will Turner, Elizabeth Swann, and Captain Barbossa journey to the ends of the earth to rescue him. And as the East India Trading Company tightens its grip on the seas under Lord Cutler Beckett—now in control of Davy Jones—the fate of piracy hangs by a thread. Now, they must unite the pirate lords for one final stand. But as loyalties are tested and alliances shift, each must ultimately choose where they stand in the battle for freedom on the high seas.",
+      "userScore": 7.272,
+      "voteCount": 15458,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/jGWpG4YhpQwVmjyHEGkxEkeRf0S.jpg",
+      "releaseDate": "2007-05-19",
+      "language": "en",
+      "runtimeMinutes": 169
+    },
+    {
+      "id": "22-dvd",
+      "tmdbId": 22,
+      "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+      "originalTitle": "Pirates of the Caribbean: The Curse of the Black Pearl",
+      "format": "DVD",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Action"
+      ],
+      "keywords": [
+        "blacksmith",
+        "gold",
+        "exotic island",
+        "governor",
+        "skeleton",
+        "jamaica",
+        "british empire",
+        "pirate",
+        "swashbuckler",
+        "18th century",
+        "caribbean sea",
+        "aftercreditsstinger",
+        "pirate ship",
+        "british navy",
+        "tortuga",
+        "based on theme park ride",
+        "hilarious",
+        "brisk"
+      ],
+      "directors": [
+        "Gore Verbinski"
+      ],
+      "topCast": [
+        "Johnny Depp",
+        "Geoffrey Rush",
+        "Orlando Bloom",
+        "Keira Knightley",
+        "Jack Davenport",
+        "Jonathan Pryce"
+      ],
+      "alternativeTitles": [
+        "Pirati dei Caraibi - La maledizione della prima luna",
+        "Pirates Of The Caribbean ‐ The Curse of the Black Pearl",
+        "加勒比海盗：黑珍珠号的诅咒",
+        "캐리비안의 해적-블랙 펄의 저주",
+        "Pirates des Caraïbes : La Malédiction de la Perle noire",
+        "Piratas del Caribe La Maldición del Perla Negra",
+        "La maldición del Perla Negra",
+        "Shodeday Ha-Caribim: Klalat Ha-Pnina Ha-Sh'hora",
+        "Sjóræningjar á Karíbahafi: Bölvun svörtu perlunnar",
+        "Pirati sa Kariba: prokletstvo Crnog bisera",
+        "Piratas del Caribe: La maldición del Perla Negra",
+        "Пираты Карибского моря 1",
+        "Pirates of the Caribbean - Fluch der Karibik",
+        "Karibski pirati: Proklyatieto na Chernata perla",
+        "Oi Peiratés tis Karaïvikís: I Katára tou Mávrou Margaritarioú",
+        "Piraty Karybsʹkoho morya: Proklyattya Chornoyi perlyny",
+        "Piratas del Caribe: La maldición de la Perla Negra",
+        "Piratas del Caribe - La maldición del Perla Negra",
+        "Pirates of the Caribbean ։ The Curse of the Black Pearl",
+        "Fluch der Karibik - The Curse of the Black Pearl",
+        "Der Fluch der Karibik",
+        "Fluch der Karibik: Der Fluch der Black Pearl",
+        "Piraci z Karaibów - Klątwa Czarnej Perły",
+        "加勒比海盜：魔盜王決戰鬼盗船",
+        "加勒比海盗1：魔盗王决战鬼盗船",
+        "Cướp Biển Vùng Caribe: Lời Nguyền Của Tàu Ngọc Trai Đen",
+        "加勒比海盜1：魔盜王決戰鬼盗船",
+        "神鬼奇航：鬼盜船魔咒",
+        "Piráti Karibiku",
+        "Piráti Karibiku: Kliatba Čiernej perly",
+        "Піраты Карыбскага мора: Праклён Чорнай пярліны",
+        "Pirati dei Caraibi: La maledizione della prima luna",
+        "Karayip Korsanları: Siyah İnci'nin Laneti"
+      ],
+      "franchise": {
+        "tmdbId": 295,
+        "name": "Pirates of the Caribbean Collection",
+        "posterUrl": "https://image.tmdb.org/t/p/w500/zRBaZxS5YauLvRYjAdL4AUCwlht.jpg",
+        "backdropUrl": "https://image.tmdb.org/t/p/w500/wxgD3fB5lQ2sGJLog0rvXW049Pf.jpg"
+      },
+      "summary": "When wily pirate Captain Barbossa seizes Jack Sparrow’s beloved ship, the Black Pearl, and kidnaps the governor’s daughter, Elizabeth Swann, blacksmith Will Turner reluctantly teams up with the unpredictable pirate Jack to rescue her—only to uncover a terrifying curse that turns Barbossa’s crew into the undead.",
+      "userScore": 7.824,
+      "voteCount": 22239,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/kvDwL2gTf6yxujbsWbsGQB3Z9Wa.jpg",
+      "releaseDate": "2003-07-09",
+      "language": "en",
+      "runtimeMinutes": 143
     },
     {
       "id": "85-dvd",
       "tmdbId": 85,
       "title": "Raiders of the Lost Ark",
+      "originalTitle": "Raiders of the Lost Ark",
       "format": "DVD",
       "genres": [
         "Adventure",
@@ -323,16 +747,52 @@
         "religious history",
         "1930s"
       ],
+      "directors": [],
+      "topCast": [],
+      "alternativeTitles": [],
+      "franchise": null,
       "summary": "When Dr. Indiana Jones – the tweed-suited professor who just happens to be a celebrated archaeologist – is hired by the government to locate the legendary Ark of the Covenant, he finds himself up against the entire Nazi regime.",
       "userScore": 7.9,
       "voteCount": 13596,
       "posterUrl": "https://image.tmdb.org/t/p/w500/ceG9VzoRAVGwivFU403Wc3AHRys.jpg",
-      "releaseDate": "1981-06-12"
+      "releaseDate": "1981-06-12",
+      "language": null,
+      "runtimeMinutes": 0
+    },
+    {
+      "id": "814413-dvd",
+      "tmdbId": 814413,
+      "title": "Sagan om ringen",
+      "originalTitle": "Sagan om ringen",
+      "format": "DVD",
+      "genres": [
+        "Fantasy",
+        "TV Movie"
+      ],
+      "keywords": [],
+      "directors": [
+        "Bo Hansson"
+      ],
+      "topCast": [
+        "Evan Storm"
+      ],
+      "alternativeTitles": [
+        "The Lord of the Rings"
+      ],
+      "franchise": null,
+      "summary": "Sagan om ringen is a 1971 Swedish live action television film in two parts, adapting the first part of The Fellowship of the Ring. The film was inspired by the progressive rock album of the same name, by Bo Hansson (in turn inspired by J.R.R. Tolkien's The Lord of the Rings).",
+      "userScore": 2.3,
+      "voteCount": 3,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/cSK4wDWuwb63arIi91FqRREWEPR.jpg",
+      "releaseDate": "1971-12-02",
+      "language": "sv",
+      "runtimeMinutes": 28
     },
     {
       "id": "13350-dvd",
       "tmdbId": 13350,
       "title": "Scooby-Doo and the Ghoul School",
+      "originalTitle": "Scooby-Doo and the Ghoul School",
       "format": "DVD",
       "genres": [
         "Animation",
@@ -353,16 +813,23 @@
         "girls' school",
         "frankenstein"
       ],
+      "directors": [],
+      "topCast": [],
+      "alternativeTitles": [],
+      "franchise": null,
       "summary": "Scooby, Shaggy and Scrappy are on their way to a Miss Grimwood's Finishing School for Girls, where they've been hired as gym teachers. Once there, however, they find that not only is it actually an all-girl school of famous monsters' daughters but there's a villainess out to enslave the girls.",
       "userScore": 7.375,
       "voteCount": 313,
       "posterUrl": "https://image.tmdb.org/t/p/w500/duMdoHLQvnzRDZm2CD66DT4PvS5.jpg",
-      "releaseDate": "1988-10-16"
+      "releaseDate": "1988-10-16",
+      "language": null,
+      "runtimeMinutes": 0
     },
     {
       "id": "2501-dvd",
       "tmdbId": 2501,
       "title": "The Bourne Identity",
+      "originalTitle": "The Bourne Identity",
       "format": "DVD",
       "genres": [
         "Action",
@@ -399,16 +866,74 @@
         "jason bourne",
         "globe trotter"
       ],
+      "directors": [],
+      "topCast": [],
+      "alternativeTitles": [],
+      "franchise": null,
       "summary": "Wounded to the brink of death and suffering from amnesia, Jason Bourne is rescued at sea by a fisherman. With nothing to go on but a Swiss bank account number, he starts to reconstruct his life, but finds that many people he encounters want him dead. However, Bourne realizes that he has the combat and mental skills of a world-class spy—but who does he work for?",
       "userScore": 7.477,
       "voteCount": 10061,
       "posterUrl": "https://image.tmdb.org/t/p/w500/aP8swke3gmowbkfZ6lmNidu0y9p.jpg",
-      "releaseDate": "2002-06-14"
+      "releaseDate": "2002-06-14",
+      "language": null,
+      "runtimeMinutes": 0
+    },
+    {
+      "id": "1067380-dvd",
+      "tmdbId": 1067380,
+      "title": "The Broken Ear",
+      "originalTitle": "L'oreille cassée",
+      "format": "DVD",
+      "genres": [
+        "Animation"
+      ],
+      "keywords": [],
+      "directors": [
+        "Anne-Marie Ullmann"
+      ],
+      "topCast": [
+        "Jean Nohain"
+      ],
+      "alternativeTitles": [],
+      "franchise": null,
+      "summary": "An Arumbaya fetish, a tribe living along the Badurayal river in Amazonia, has been stolen from the museum. Tintin and Thomson and Thompson set out to find this statue that has apparently no commercial value...",
+      "userScore": 0,
+      "voteCount": 0,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/c06ddg6cICpXNcDoYwo9Ct688M6.jpg",
+      "releaseDate": "1959-07-04",
+      "language": "fr",
+      "runtimeMinutes": 75
+    },
+    {
+      "id": "406518-dvd",
+      "tmdbId": 406518,
+      "title": "The Dragon's Secret",
+      "originalTitle": "The Dragon's Secret",
+      "format": "DVD",
+      "genres": [],
+      "keywords": [],
+      "directors": [
+        "Harry Booth"
+      ],
+      "topCast": [
+        "Darryl Read",
+        "Sally Thomsett"
+      ],
+      "alternativeTitles": [],
+      "franchise": null,
+      "summary": "",
+      "userScore": 0,
+      "voteCount": 0,
+      "posterUrl": null,
+      "releaseDate": "1967-01-01",
+      "language": "en",
+      "runtimeMinutes": 0
     },
     {
       "id": "1891-dvd",
       "tmdbId": 1891,
       "title": "The Empire Strikes Back",
+      "originalTitle": "The Empire Strikes Back",
       "format": "DVD",
       "genres": [
         "Adventure",
@@ -430,16 +955,23 @@
         "arctic",
         "tuwaderalit"
       ],
+      "directors": [],
+      "topCast": [],
+      "alternativeTitles": [],
+      "franchise": null,
       "summary": "The epic saga continues as Luke Skywalker, in hopes of defeating the evil Galactic Empire, learns the ways of the Jedi from aging master Yoda. But Darth Vader is more determined than ever to capture Luke. Meanwhile, rebel leader Princess Leia, cocky Han Solo, Chewbacca, and droids C-3PO and R2-D2 are thrown into various stages of capture, betrayal and despair.",
       "userScore": 8.393,
       "voteCount": 18361,
       "posterUrl": "https://image.tmdb.org/t/p/w500/nNAeTmF4CtdSgMDplXTDPOpYzsX.jpg",
-      "releaseDate": "1980-05-20"
+      "releaseDate": "1980-05-20",
+      "language": null,
+      "runtimeMinutes": 0
     },
     {
       "id": "9799-dvd",
       "tmdbId": 9799,
       "title": "The Fast and the Furious",
+      "originalTitle": "The Fast and the Furious",
       "format": "DVD",
       "genres": [
         "Action",
@@ -463,11 +995,231 @@
         "earnest",
         "excited"
       ],
+      "directors": [],
+      "topCast": [],
+      "alternativeTitles": [],
+      "franchise": null,
       "summary": "Dominic Toretto is a Los Angeles street racer suspected of masterminding a series of big-rig hijackings. When undercover cop Brian O'Conner infiltrates Toretto's iconoclastic crew, he falls for Toretto's sister and must choose a side: the gang or the LAPD.",
       "userScore": 7.004,
       "voteCount": 10792,
       "posterUrl": "https://image.tmdb.org/t/p/w500/gqY0ITBgT7A82poL9jv851qdnIb.jpg",
-      "releaseDate": "2001-06-22"
+      "releaseDate": "2001-06-22",
+      "language": null,
+      "runtimeMinutes": 0
+    },
+    {
+      "id": "123-dvd",
+      "tmdbId": 123,
+      "title": "The Lord of the Rings",
+      "originalTitle": "The Lord of the Rings",
+      "format": "DVD",
+      "genres": [
+        "Adventure",
+        "Animation",
+        "Fantasy"
+      ],
+      "keywords": [
+        "mission",
+        "based on novel or book",
+        "elves",
+        "dwarf",
+        "troll",
+        "fantasy world",
+        "wizard",
+        "journey",
+        "ring",
+        "hero's journey",
+        "high fantasy",
+        "good versus evil",
+        "animation"
+      ],
+      "directors": [
+        "Ralph Bakshi"
+      ],
+      "topCast": [
+        "Christopher Guard",
+        "William Squire",
+        "Michael Scholes",
+        "John Hurt",
+        "Simon Chandler",
+        "Dominic Guard"
+      ],
+      "alternativeTitles": [
+        "O arhontas ton daktylidion",
+        "Gospodar prstenova",
+        "J. R. R. Tolkien's The Lord of the Rings",
+        "O Senhor dos Anéis",
+        "The lord of the rings animated",
+        "Ο αρχοντας των δαχτυλιδιων",
+        "El Señor De Los Anillos (Animación) 2 - El Señor De Los Anillos",
+        "指輪物語",
+        "Господар на прстените",
+        "로드 오브 링스",
+        "반지의 제왕",
+        "O Senhor dos Anéis - Maratona de 25 anos"
+      ],
+      "franchise": null,
+      "summary": "Young Hobbit Frodo Baggins is thrown into an amazing adventure when he's tasked with destroying the One Ring, created by the dark lord Sauron. Frodo must travel in a small fellowship of nine warriors and accomplices. But it won't be an easy journey for the Fellowship of the Ring, on the ultimate quest to rid Middle-earth of evil.",
+      "userScore": 6.6,
+      "voteCount": 1046,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/liW0mjvTyLs7UCumaHhx3PpU4VT.jpg",
+      "releaseDate": "1978-11-15",
+      "language": "en",
+      "runtimeMinutes": 132
+    },
+    {
+      "id": "122-dvd",
+      "tmdbId": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "originalTitle": "The Lord of the Rings: The Return of the King",
+      "format": "DVD",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Action"
+      ],
+      "keywords": [
+        "army",
+        "based on novel or book",
+        "elves",
+        "dwarf",
+        "magic",
+        "kingdom",
+        "obsession",
+        "allegory",
+        "bravery",
+        "castle",
+        "volcano",
+        "giant spider",
+        "sequel",
+        "honor",
+        "king",
+        "brutality",
+        "madness",
+        "split personality",
+        "fantasy world",
+        "wizard",
+        "epic battle",
+        "journey",
+        "ring",
+        "mysterious",
+        "quest",
+        "live action and animation",
+        "hero's journey",
+        "high fantasy",
+        "wraith",
+        "sword and sorcery",
+        "christ figure",
+        "power madness",
+        "great war",
+        "trekking",
+        "cautionary",
+        "good versus evil",
+        "sword making",
+        "war",
+        "christian allegory",
+        "complicated",
+        "winged creatures",
+        "armies"
+      ],
+      "directors": [
+        "Peter Jackson"
+      ],
+      "topCast": [
+        "Elijah Wood",
+        "Ian McKellen",
+        "Viggo Mortensen",
+        "Sean Astin",
+        "Andy Serkis",
+        "Dominic Monaghan"
+      ],
+      "alternativeTitles": [
+        "The Return of the King",
+        "Sagan om konungens återkomst",
+        "Le Seigneur des Anneaux: Le Retour du Roi",
+        "Le Retour du Roi",
+        "The Lord of the Rings 3: The Return of the King",
+        "魔戒三部曲：王者再臨",
+        "魔戒3：王者归来",
+        "Господар на прстените: Враќањето на кралот",
+        "The Lord of the Rings III: The Return of the King",
+        "ESDLA",
+        "El señor de los anillos: El retorno del rey",
+        "LOTR: The Return Of The King",
+        "Chúa Tể Của Những Chiếc Nhẫn 3: Hai Tòa Tháp",
+        "ロード・オブ・ザ・リング／王の帰還：2003",
+        "The Lord of the Rings The Return of the King",
+        "Üzüklərin Hökmdarı:Kralın Qayıdışı",
+        "指环王3：王者无敌",
+        "LOTR3 - The Return of the King",
+        "ロード・オブ・ザ・リング／王の帰還",
+        "指环王3：王者归来",
+        "Le Seigneur des anneaux : Le Retour du roi - version longue",
+        "Der Herr der Ringe - Die Rueckkehr des Koenigs",
+        "Մատանիների Տիրակալը 3",
+        "Yüzüklerin Efendisi: Kralın Dönüşü",
+        "Властелин колец 3",
+        "Il Signore degli Anelli: Il Ritorno del Re"
+      ],
+      "franchise": {
+        "tmdbId": 119,
+        "name": "The Lord of the Rings Collection",
+        "posterUrl": "https://image.tmdb.org/t/p/w500/oENY593nKRVL2PnxXsMtlh8izb4.jpg",
+        "backdropUrl": "https://image.tmdb.org/t/p/w500/bccR2CGTWVVSZAG0yqmy3DIvhTX.jpg"
+      },
+      "summary": "As armies mass for a final battle that will decide the fate of the world--and powerful, ancient forces of Light and Dark compete to determine the outcome--one member of the Fellowship of the Ring is revealed as the noble heir to the throne of the Kings of Men. Yet, the sole hope for triumph over evil lies with a brave hobbit, Frodo, who, accompanied by his loyal friend Sam and the hideous, wretched Gollum, ventures deep into the very dark heart of Mordor on his seemingly impossible quest to destroy the Ring of Power.​",
+      "userScore": 8.499,
+      "voteCount": 26567,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg",
+      "releaseDate": "2003-12-17",
+      "language": "en",
+      "runtimeMinutes": 201
+    },
+    {
+      "id": "1155095-dvd",
+      "tmdbId": 1155095,
+      "title": "The Moor",
+      "originalTitle": "The Moor",
+      "format": "DVD",
+      "genres": [
+        "Horror",
+        "Mystery",
+        "Drama"
+      ],
+      "keywords": [
+        "father",
+        "yorkshire",
+        "grief",
+        "paganism",
+        "serial killer",
+        "missing child",
+        "search party",
+        "folk horror",
+        "demonic",
+        "moor"
+      ],
+      "directors": [
+        "Chris Cronin"
+      ],
+      "topCast": [
+        "Sophia La Porta",
+        "David Edward-Robertson",
+        "Elizabeth Dormer-Phillips",
+        "Mark Peachey",
+        "Vicki Hackett",
+        "Bernard Hill"
+      ],
+      "alternativeTitles": [
+        "Those Who Remain"
+      ],
+      "franchise": null,
+      "summary": "Claire is approached by the father of her murdered childhood friend to help investigate the haunted moor he believes is his son's final resting place.",
+      "userScore": 5.7,
+      "voteCount": 54,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/5l3MJjjCWl8GXXNWC7rCMmaB71g.jpg",
+      "releaseDate": "2024-06-14",
+      "language": "en",
+      "runtimeMinutes": 120
     }
   ]
 }
