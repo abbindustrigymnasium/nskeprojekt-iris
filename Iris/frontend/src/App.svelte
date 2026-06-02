@@ -1,6 +1,8 @@
 <script>
+  // Base URL for the backend API used by the client.
   const API_BASE_URL = "http://localhost:8787";
 
+  // Application state variables.
   let movies = [];
   let selectedMovie = null;
   let loading = true;
@@ -19,6 +21,7 @@
   let recommendationRequestSeq = 0;
   let deletingMovieId = "";
 
+  // Parse a search string into structured filter tokens.
   const parseQuery = (raw) => {
     const tokens = raw.match(/"[^"]+"|\S+/g) || [];
     const parsed = {
@@ -80,6 +83,7 @@
     return parsed;
   };
 
+  // Load the current movie library from the backend.
   async function loadMovies() {
     loading = true;
     error = "";
@@ -96,6 +100,7 @@
     }
   }
 
+  // Fetch recommendations for a selected movie, canceling stale requests.
   async function loadRecommendationsForMovie(movieId) {
     if (!movieId) return;
     const seq = ++recommendationRequestSeq;
@@ -188,10 +193,12 @@
     return String(d.getUTCFullYear());
   }
 
+  // Format numeric scores consistently for display.
   function formatScore(score) {
     return Number(score || 0).toFixed(1);
   }
 
+  // Truncate long summaries for the featured movie card.
   function shortOverview(text) {
     const source = String(text || "").trim();
     if (!source) return "No summary available.";
@@ -199,6 +206,7 @@
     return `${source.slice(0, 257)}...`;
   }
 
+  // Normalize franchise text for consistent search matching.
   function normalizeFranchiseSearch(value) {
     return String(value || "")
       .toLowerCase()
@@ -209,8 +217,10 @@
 
   $: parsed = parseQuery(query);
 
+  // Compute the list of available genres from loaded movies.
   $: genresFromMovies = [...new Set(movies.flatMap((m) => m.genres || []))].sort((a, b) => a.localeCompare(b));
 
+  // Apply all active filters to the movie collection.
   $: filteredMovies = movies.filter((movie) => {
     const movieGenres = (movie.genres || []).map((g) => g.toLowerCase());
     const movieName = String(movie.title || "").toLowerCase();
@@ -281,12 +291,15 @@
     selectedMovie = alphabeticalMovies[0];
   }
 
+  // Always highlight the selected movie or fall back to the first result.
   $: featuredMovie = selectedMovie || alphabeticalMovies[0] || null;
 
+  // Automatically refresh recommendations when the selected movie changes.
   $: if (selectedMovie?.id && selectedMovie.id !== lastRecommendationMovieId) {
     loadRecommendationsForMovie(selectedMovie.id);
   }
 
+  // Reset recommendation state when no movie is selected.
   $: if (!selectedMovie) {
     recommendations = [];
     recommendationsLoading = false;
@@ -295,6 +308,7 @@
     ragPipeline = null;
   }
 
+  // Initial fetch of the movie library on load.
   loadMovies();
 </script>
 

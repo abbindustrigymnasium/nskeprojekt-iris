@@ -8,6 +8,7 @@ import crypto from "node:crypto";
 
 dotenv.config();
 
+// Backend server for movie library management, TMDB lookups, and RAG recommendations.
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -37,6 +38,7 @@ const QDRANT_COLLECTION = process.env.QDRANT_COLLECTION || "movie_library_vector
 const RAG_VECTOR_TOP_K = Number(process.env.RAG_VECTOR_TOP_K || 20);
 const RAG_RETURN_K = Number(process.env.RAG_RETURN_K || 6);
 
+// Caching and ready state are used to avoid redundant vector DB initialization.
 const vectorSignatureCache = new Map();
 let qdrantCollectionReady = false;
 
@@ -44,6 +46,7 @@ app.use(cors());
 app.use(express.json());
 
 function parseBoolean(value, fallback = false) {
+  // Convert common truthy and falsy values into a boolean.
   if (value === undefined || value === null) return fallback;
   if (typeof value === "boolean") return value;
   if (typeof value === "number") return value !== 0;
@@ -56,6 +59,7 @@ function parseBoolean(value, fallback = false) {
 }
 
 function createStablePointId(value) {
+  // Generate a deterministic point ID for Qdrant from a movie ID.
   return crypto
     .createHash("sha256")
     .update(String(value))
@@ -64,6 +68,7 @@ function createStablePointId(value) {
 }
 
 function getEmbeddingDimensionByModel(model) {
+  // Return the embedding size used by the configured Gemini model.
   switch (model) {
     case "gemini-embedding-001":
       return 768;
@@ -76,6 +81,7 @@ function getEmbeddingDimensionByModel(model) {
 }
 
 function getQdrantVectorSize(collectionInfo) {
+  // Read the vector dimension size from a Qdrant collection response.
   const vectors = collectionInfo?.result?.config?.params?.vectors;
   if (typeof vectors?.size === "number") return vectors.size;
   if (vectors && typeof vectors === "object") {
@@ -86,6 +92,7 @@ function getQdrantVectorSize(collectionInfo) {
 }
 
 function normalizeFormat(format) {
+  // Normalize incoming format strings for movie records.
   const f = String(format || "").trim().toLowerCase();
   if (f.includes("blu")) return "Blu-ray";
   if (f === "dvd" || f.includes("dvd")) return "DVD";
@@ -113,6 +120,7 @@ function movieMatchesNormalizedTitle(movie, normalizedQuery) {
 }
 
 function dedupeStrings(values) {
+  // Deduplicate string arrays while preserving original order.
   const seen = new Set();
   const output = [];
   for (const item of values || []) {
@@ -127,6 +135,7 @@ function dedupeStrings(values) {
 }
 
 function sanitizeMovieRecord(movie) {
+  // Normalize a raw movie object into the app's canonical movie schema.
   const rawFranchise = movie.franchise || null;
   const franchise = rawFranchise
     ? {
@@ -160,10 +169,12 @@ function sanitizeMovieRecord(movie) {
 }
 
 function byAlphabeticalTitle(a, b) {
+  // Sort movies using a case-insensitive alphabetical title comparison.
   return String(a.title || "").localeCompare(String(b.title || ""), undefined, { sensitivity: "base" });
 }
 
 function jaccardOverlap(aValues, bValues) {
+  // Compute overlap ratio between two value sets for genre/keyword similarity.
   const a = new Set((aValues || []).map((x) => String(x || "").toLowerCase()));
   const b = new Set((bValues || []).map((x) => String(x || "").toLowerCase()));
   if (a.size === 0 || b.size === 0) return 0;
@@ -193,12 +204,14 @@ function createHeuristicReason(targetMovie, recMovie) {
 }
 
 function normalizeTextForEmbedding(text) {
+  // Prepare text for embedding by collapsing whitespace and trimming.
   return String(text || "")
     .replace(/\s+/g, " ")
     .trim();
 }
 
 function buildEmbeddingDocument(movie) {
+  // Construct the text payload for embedding generation from movie metadata.
   const releaseYear = movie.releaseDate ? String(movie.releaseDate).slice(0, 4) : "unknown";
   const genres = (movie.genres || []).join(", ");
   const keywords = (movie.keywords || []).join(", ");
@@ -226,6 +239,7 @@ function buildEmbeddingDocument(movie) {
 }
 
 function buildVectorSignature(movie) {
+  // Create a signature string to detect when a movie record has changed.
   return [
     movie.title,
     movie.originalTitle,
@@ -246,6 +260,7 @@ function isRagConfigured() {
 }
 
 async function ensureDbFile() {
+  // Make sure the JSON database file exists before reading or writing.
   try {
     await fs.access(DB_PATH);
   } catch {
@@ -267,6 +282,7 @@ async function writeDb(db) {
 }
 
 async function fetchJson(url) {
+  // Helper for simple JSON GET requests with error propagation.
   const response = await fetch(url);
   if (!response.ok) {
     const text = await response.text();
@@ -284,6 +300,7 @@ function qdrantHeaders() {
 }
 
 async function qdrantRequest(method, endpoint, body = null, allow404 = false) {
+  // Centralized Qdrant HTTP helper that handles headers and errors.
   const base = QDRANT_URL.replace(/\/+$/, "");
   const url = `${base}${endpoint}`;
   const response = await fetch(url, {
@@ -302,6 +319,7 @@ async function qdrantRequest(method, endpoint, body = null, allow404 = false) {
 }
 
 async function ensureQdrantCollection() {
+  // Ensure the Qdrant collection exists and matches the embedding dimension.
   if (qdrantCollectionReady) return;
   if (!isRagConfigured()) {
     throw new Error("RAG is not configured: set GEMINI_API_KEY and QDRANT_URL.");
@@ -333,6 +351,7 @@ async function ensureQdrantCollection() {
 }
 
 async function recreateQdrantCollection() {
+  // Delete and recreate the Qdrant collection from scratch.
   const collectionPath = `/collections/${encodeURIComponent(QDRANT_COLLECTION)}`;
   await qdrantRequest("DELETE", collectionPath, null, true);
   qdrantCollectionReady = false;
@@ -341,6 +360,7 @@ async function recreateQdrantCollection() {
 }
 
 async function geminiRequest(endpoint, body) {
+  // Send a request to Gemini and return the parsed JSON response.
   const base = GEMINI_BASE_URL.replace(/\/+$/, "");
 
   const url =
@@ -365,6 +385,7 @@ async function geminiRequest(endpoint, body) {
 }
 
 async function createEmbedding(text) {
+  // Generate an embedding vector from normalized movie text.
   const normalized = normalizeTextForEmbedding(text);
 
   const data = await geminiRequest(
@@ -400,6 +421,7 @@ async function createEmbedding(text) {
 }
 
 function extractGeminiText(responseJson) {
+  // Pull text content out of the Gemini response structure.
   const candidates = responseJson?.candidates || [];
 
   const parts = [];
@@ -418,6 +440,7 @@ function extractGeminiText(responseJson) {
 }
 
 function cleanPlainRecommendationText(text) {
+  // Remove markdown-like decorations from Gemini recommendation text.
   return String(text || "")
     .split(/\r?\n/)
     .map((line) =>
@@ -433,6 +456,7 @@ function cleanPlainRecommendationText(text) {
 }
 
 async function generateRagNarrative(targetMovie, recommendations) {
+  // Generate a short natural-language explanation for the recommendation list.
   if (!GEMINI_API_KEY) return "";
   if (!recommendations.length) return "";
 
@@ -488,6 +512,7 @@ async function generateRagNarrative(targetMovie, recommendations) {
 }
 
 async function upsertMovieVector(movie) {
+  // Insert or update a movie vector in Qdrant if the record changed.
   await ensureQdrantCollection();
 
   const record = sanitizeMovieRecord(movie);
@@ -731,6 +756,8 @@ async function buildMovieRecord(movieId, fallbackTitle = "", format = "Unknown")
   return record;
 }
 
+// API routes for health checks and movie library operations.
+// Public API endpoints for health, movie management, and recommendation search.
 app.get("/api/health", (_req, res) => {
   res.json({
     ok: true,

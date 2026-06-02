@@ -1,3 +1,5 @@
+"""Scanner for movie cover capture, reverse search, and registration."""
+
 import argparse
 import json
 import os
@@ -10,7 +12,6 @@ import cv2
 import numpy as np
 import requests
 from dotenv import load_dotenv
-
 
 load_dotenv()
 
@@ -44,12 +45,14 @@ AUTO_CAPTURE_MIN_LAPLACIAN_VAR = float(os.getenv("AUTO_CAPTURE_MIN_LAPLACIAN_VAR
 
 
 def clean_text(text: str) -> str:
+    """Normalize raw text by removing bad characters and collapsing whitespace."""
     text = re.sub(r"[^A-Za-z0-9'&:.,!?()\\ -]+", " ", text or "")
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
 
 def normalize_title_candidate(text: str) -> str:
+    """Clean a reverse-search match into a normalized title candidate."""
     value = clean_text(text)
     value = re.sub(r"\b(blu[- ]?ray|dvd|4k|ultra hd|uhd|steelbook)\b", "", value, flags=re.IGNORECASE)
     value = re.sub(r"\((?:19|20)\d{2}\)", "", value)
@@ -64,6 +67,7 @@ def normalize_title_candidate(text: str) -> str:
 
 
 def is_bad_candidate(text: str) -> bool:
+    """Reject title candidates that are too generic or appear to be shopping links."""
     low = text.lower()
     bad_terms = [
         "amazon",
@@ -106,6 +110,7 @@ def is_bad_candidate(text: str) -> bool:
 
 
 def detect_format_from_candidates(values: list[str]) -> str:
+    """Infer the disc format from reverse-search title candidates."""
     combined = " ".join(values).lower()
     if "blu-ray" in combined or "bluray" in combined or "blu ray" in combined:
         return "Blu-ray"
@@ -115,6 +120,7 @@ def detect_format_from_candidates(values: list[str]) -> str:
 
 
 def order_quad_points(pts: np.ndarray) -> np.ndarray:
+    """Order quad points as top-left, top-right, bottom-right, bottom-left."""
     rect = np.zeros((4, 2), dtype=np.float32)
     s = pts.sum(axis=1)
     rect[0] = pts[np.argmin(s)]
@@ -127,6 +133,7 @@ def order_quad_points(pts: np.ndarray) -> np.ndarray:
 
 
 def detect_cover_quad(frame: np.ndarray) -> tuple[np.ndarray | None, float]:
+    """Find a likely rectangular cover quad in the camera frame."""
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
     blur = cv2.GaussianBlur(gray, (5, 5), 0)
     edges = cv2.Canny(blur, 40, 130)
@@ -167,10 +174,12 @@ def detect_cover_quad(frame: np.ndarray) -> tuple[np.ndarray | None, float]:
 
 
 def quad_shift(a: np.ndarray, b: np.ndarray) -> float:
+    """Measure the average movement between two quads for stability detection."""
     return float(np.mean(np.linalg.norm(a - b, axis=1)))
 
 
 def warp_from_quad(frame: np.ndarray, quad: np.ndarray) -> np.ndarray | None:
+    """Perspective-transform a detected cover quad into a flat image."""
     (tl, tr, br, bl) = quad
     width_a = np.linalg.norm(br - bl)
     width_b = np.linalg.norm(tr - tl)
@@ -192,6 +201,7 @@ def warp_from_quad(frame: np.ndarray, quad: np.ndarray) -> np.ndarray | None:
 
 
 def capture_quality_metrics(image: np.ndarray) -> dict[str, float]:
+    """Compute basic image quality metrics used for auto-capture decisions."""
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     max_dimension = max(gray.shape[:2])
     if max_dimension > 640:
@@ -213,6 +223,7 @@ def capture_quality_metrics(image: np.ndarray) -> dict[str, float]:
 
 
 def has_enough_cover_detail(image: np.ndarray) -> tuple[bool, dict[str, float]]:
+    """Check whether the captured cover image meets visibility and detail thresholds."""
     metrics = capture_quality_metrics(image)
     brightness = metrics["brightness"]
     non_dark_ratio = metrics["non_dark_ratio"]
@@ -257,6 +268,7 @@ def capture_from_camera() -> Path | None:
         if not ok:
             break
 
+        # Work on a display copy so we can overlay guidance text and outlines.
         display = frame.copy()
         quad, area_ratio = detect_cover_quad(frame)
 
@@ -273,6 +285,7 @@ def capture_from_camera() -> Path | None:
             elif has_detail:
                 stable = max(1, stable - 1)
             else:
+                # Reset stability if the cover detection is inconsistent.
                 stable = max(0, stable - 2)
             previous_quad = quad if has_detail else None
 
@@ -364,6 +377,7 @@ def capture_from_camera() -> Path | None:
 
 
 def upload_image_for_reverse_search(image_path: Path) -> tuple[str, str]:
+    """Upload a captured image to ImgBB and return the public URL and delete URL."""
     if not IMG_BB_KEY:
         return "", ""
 
@@ -388,6 +402,7 @@ def upload_image_for_reverse_search(image_path: Path) -> tuple[str, str]:
 
 
 def delete_uploaded_image(delete_url: str, image_url: str) -> None:
+    """Attempt to remove an uploaded image from ImgBB when search is complete."""
     if not delete_url:
         print("ImgBB delete_url missing; relying on expiration cleanup.")
         return
@@ -413,6 +428,7 @@ def delete_uploaded_image(delete_url: str, image_url: str) -> None:
 
 
 def reverse_search_candidates(image_path: Path) -> list[str]:
+    """Use SerpApi to reverse-search the image and return cleaned title candidates."""
     if not SERPAPI_KEY:
         raise RuntimeError("SERPAPI_API_KEY not set in scanner/.env")
 
@@ -469,6 +485,7 @@ def reverse_search_candidates(image_path: Path) -> list[str]:
 
 
 def resolve_candidate(title: str) -> dict | None:
+    """Ask the backend to resolve a title candidate to a TMDB movie entry."""
     payload = {"title": title, "compareAlternativeTitles": COMPARE_ALTERNATIVE_TITLES}
     response = requests.post(BACKEND_RESOLVE_URL, json=payload, timeout=30)
     if response.status_code == 200:
@@ -483,6 +500,7 @@ def resolve_candidate(title: str) -> dict | None:
 
 
 def resolve_candidates(candidates: list[str]) -> list[dict]:
+    """Resolve multiple title candidates and deduplicate by TMDB ID."""
     resolved = []
     seen_tmdb_ids = set()
 
@@ -501,6 +519,7 @@ def resolve_candidates(candidates: list[str]) -> list[dict]:
 
 
 def load_image_from_url(url: str) -> np.ndarray | None:
+    """Fetch an image from a URL and decode it for similarity matching."""
     try:
         response = requests.get(url, timeout=25)
         if response.status_code >= 400:
@@ -513,12 +532,14 @@ def load_image_from_url(url: str) -> np.ndarray | None:
 
 
 def preprocess_similarity_image(image: np.ndarray) -> np.ndarray:
+    """Prepare two images for histogram and ORB similarity comparison."""
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     resized = cv2.resize(gray, (320, 480), interpolation=cv2.INTER_AREA)
     return cv2.equalizeHist(resized)
 
 
 def histogram_similarity(a: np.ndarray, b: np.ndarray) -> float:
+    """Score how similar two images are using a grayscale histogram correlation."""
     hist_a = cv2.calcHist([a], [0], None, [64], [0, 256])
     hist_b = cv2.calcHist([b], [0], None, [64], [0, 256])
     cv2.normalize(hist_a, hist_a)
@@ -528,6 +549,7 @@ def histogram_similarity(a: np.ndarray, b: np.ndarray) -> float:
 
 
 def orb_similarity(a: np.ndarray, b: np.ndarray) -> float:
+    """Score visual similarity between two images using ORB feature matching."""
     orb = cv2.ORB_create(nfeatures=1400)
     kp1, des1 = orb.detectAndCompute(a, None)
     kp2, des2 = orb.detectAndCompute(b, None)
@@ -549,6 +571,7 @@ def orb_similarity(a: np.ndarray, b: np.ndarray) -> float:
 
 
 def cover_similarity_score(captured_image: np.ndarray, poster_image: np.ndarray) -> float:
+    """Combine histogram and ORB similarity to evaluate poster match quality."""
     a = preprocess_similarity_image(captured_image)
     b = preprocess_similarity_image(poster_image)
 
@@ -560,6 +583,7 @@ def cover_similarity_score(captured_image: np.ndarray, poster_image: np.ndarray)
 
 
 def select_best_resolved_movie(image_path: Path, resolved_movies: list[dict]) -> tuple[dict, list[tuple[float, dict]]]:
+    """Choose the best resolved movie by comparing the captured cover to poster images."""
     captured_image = cv2.imread(str(image_path), cv2.IMREAD_COLOR)
     if captured_image is None:
         raise RuntimeError(f"Could not read captured image: {image_path}")
@@ -585,6 +609,7 @@ def select_best_resolved_movie(image_path: Path, resolved_movies: list[dict]) ->
 
 
 def register_movie(tmdb_id: int, title: str, movie_format: str) -> dict:
+    """Register the chosen movie with the backend library service."""
     payload = {
         "tmdbId": tmdb_id,
         "title": title,
@@ -598,6 +623,7 @@ def register_movie(tmdb_id: int, title: str, movie_format: str) -> dict:
 
 
 def process_image(image_path: Path) -> dict:
+    """Process a static image: reverse-search, resolveTMDB, and register the match."""
     candidates = reverse_search_candidates(image_path)
     if not candidates:
         raise RuntimeError("No usable title candidates found from reverse image search.")
@@ -634,6 +660,7 @@ def process_image(image_path: Path) -> dict:
 
 
 def run_camera_loop(once: bool = False) -> None:
+    """Run the camera scan loop until user cancels or a single scan completes."""
     print("Continuous scan mode active. Press ESC in camera view to stop scanning.")
     successful_scans = 0
 
@@ -658,6 +685,7 @@ def run_camera_loop(once: bool = False) -> None:
 
 
 def main() -> None:
+    """Command-line entry point for image or camera-based scanning."""
     parser = argparse.ArgumentParser(description="Scan movie covers and register them in the movie library.")
     parser.add_argument("--image", type=str, help="Optional path to an existing image file.")
     parser.add_argument(
